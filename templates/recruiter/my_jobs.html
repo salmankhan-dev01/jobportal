@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>My Jobs</h2>
+        <p class="text-muted">
+            Jobs created by your company.
+        </p>
+    </div>
+
+    <a
+        href="{% url 'create-job' %}"
+        class="btn btn-primary">
+
+        Create Job
+
+    </a>
+
+</div>
+
+
+<div id="myJobsContainer" class="row g-4">
+
+</div>
+
+
+<p id="myJobsMessage" class="text-muted">
+    Loading jobs...
+</p>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/jobs.js' %}"></script>
+
+{% endblock %}

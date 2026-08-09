@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="mb-4">
+
+    <a
+        href="{% url 'my-jobs' %}"
+        class="btn btn-secondary mb-3">
+
+        ← Back to My Jobs
+
+    </a>
+
+    <h2>Job Applicants</h2>
+
+</div>
+
+
+<div id="applicantsContainer">
+
+</div>
+
+
+<p
+    id="applicantsMessage"
+    class="text-muted">
+
+    Loading applicants...
+
+</p>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/applications.js' %}"></script>
+<script>
+    loadApplicants({{ job_id }});
+</script>
+
+{% endblock %}

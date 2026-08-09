@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Recruiter Dashboard</h1>
+
+<p>Welcome to your dashboard.</p>
+
+<a
+    href="{% url 'create-job' %}"
+    class="btn btn-primary">
+    Create Job
+</a>
+<a
+    href="{% url 'my-jobs' %}"
+    class="btn btn-outline-primary">
+    My Jobs
+</a>
+
+{% endblock %}
