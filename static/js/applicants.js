@@ -6,7 +6,7 @@ async function applyJob(jobId) {
     }
     const data={job:jobId}
     try{
-        const response=await fetch(`${BASE_URL}applications/`,{
+        const response=await fetch(`${BASE_URL}applications/apply/${jobId}/`,{
             method:"POST",
             headers:{
                 "Content-Type":
@@ -224,6 +224,7 @@ async function loadApplicants(jobId) {
 
 
         result.forEach(function(application) {
+    console.log("APPLICATION:", application);
 
             const card =
                 document.createElement("div");
@@ -234,30 +235,172 @@ async function loadApplicants(jobId) {
 
             card.innerHTML = `
 
-                <div class="card-body">
+    <div class="card-body">
 
-                    <h5>
-                        ${application.candidate}
-                    </h5>
+        <h5>
+            ${application.candidate_name}
+        </h5>
 
-                    <p>
-                        <strong>Status:</strong>
-                        ${application.status}
-                    </p>
+        <p>
+            <strong>Status:</strong>
+            ${application.status}
+        </p>
 
-                    <p>
-                        <strong>Applied:</strong>
-                        ${application.applied_at}
-                    </p>
+        <p>
+            <strong>Applied:</strong>
+            ${application.applied_at}
+        </p>
 
-                </div>
+        <button
+            class="btn btn-success me-2"
+            onclick="shortlistApplication(${application.id})">
 
-            `;
+            Shortlist
 
+        </button>
+
+        <button
+            class="btn btn-danger"
+            onclick="rejectApplication(${application.id})">
+
+            Reject
+        </button>
+
+    </div>
+
+        `;
 
             container.appendChild(card);
 
         });
+
+    }
+    catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+
+
+
+//===========================================================================================
+
+
+async function shortlistApplication(applicationId) {
+
+    const accessToken =
+        localStorage.getItem("access");
+
+
+    if (!accessToken) {
+
+        window.location.href = "/login/";
+
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `${BASE_URL}applications/${applicationId}/shortlist/`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${accessToken}`
+                }
+            }
+        );
+
+
+        const result =
+            await response.json();
+
+
+        if (response.ok) {
+
+            alert(
+                "Candidate shortlisted."
+            );
+
+            location.reload();
+
+        }
+        else {
+
+            console.log(result);
+
+            alert(
+                "Unable to shortlist candidate."
+            );
+
+        }
+
+    }
+    catch (error) {
+
+        console.log(error);
+
+    }
+
+}
+
+async function rejectApplication(applicationId) {
+
+    const accessToken =
+        localStorage.getItem("access");
+
+
+    if (!accessToken) {
+
+        window.location.href = "/login/";
+
+        return;
+    }
+
+
+    try {
+
+        const response = await fetch(
+            `${BASE_URL}applications/${applicationId}/rejected/`,
+            {
+                method: "PUT",
+
+                headers: {
+                    "Authorization":
+                        `Bearer ${accessToken}`
+                }
+            }
+        );
+
+
+        const result =
+            await response.json();
+
+
+        if (response.ok) {
+
+            alert(
+                "Candidate rejected."
+            );
+
+            location.reload();
+
+        }
+        else {
+
+            console.log(result);
+
+            alert(
+                "Unable to reject candidate."
+            );
+
+        }
 
     }
     catch (error) {

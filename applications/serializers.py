@@ -15,6 +15,10 @@ class ApplicationSerializer(serializers.ModelSerializer):
         source="job.location",
         read_only=True
     )
+    candidate_name = serializers.CharField(
+        source="candidate.user.username",
+        read_only=True
+    )
     class Meta:
         model = Application
 
@@ -24,8 +28,8 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "job_title",
             "company",
             "location",
-            "cover_letter",
             "status",
+            "candidate_name",
             "applied_at",
         ]
         read_only_fields=[

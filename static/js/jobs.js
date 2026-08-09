@@ -91,9 +91,7 @@ async function loadJobs() {
                         <button
                             class="btn btn-primary mt-3"
                             onclick="applyJob(${job.id})">
-
                             Apply
-
                         </button>
 
                     </div>
@@ -114,8 +112,7 @@ async function loadJobs() {
 
         document.getElementById(
             "jobsMessage"
-        ).innerText =
-            "Something went wrong.";
+        ).innerText ="Something went wrong.";
 
     }
 
